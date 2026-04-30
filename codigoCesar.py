@@ -1,23 +1,15 @@
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 def cesar_cipher(text, shift):
-    """
-    Codificador y decodificador César.
-    Para codificar, usa el desplazamiento original.
-    Para decodificar, usa el desplazamiento inverso.
-    """
     result = ""
     text = text.upper()
 
     for char in text:
         if char in ALPHABET:
-            # Encontrar la posición actual de la letra
             index = ALPHABET.index(char)
-            # Calcular la nueva posición con el desplazamiento
             new_index = (index + shift) % len(ALPHABET)
             result += ALPHABET[new_index]
         else:
-            # Si no es una letra (números, guiones bajos), se deja igual
             result += char
 
     return result
